@@ -2694,12 +2694,9 @@ namespace YamlDotNet.Core
 
             if (simpleKeyAllowed)
             {
-                var key = new SimpleKey(isRequired, tokensParsed + tokens.Count, cursor);
-
                 RemoveSimpleKey();
 
-                simpleKeys.Pop();
-                simpleKeys.Push(key);
+                simpleKeys.Peek().MarkAsPossible(isRequired, tokensParsed + tokens.Count, cursor);
             }
         }
     }
